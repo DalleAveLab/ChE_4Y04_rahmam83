@@ -1,0 +1,11 @@
+========================================================================================================================
+  KAN Evaluation — TEP Fault Detection
+========================================================================================================================
+
+  Evaluating: wavelet_kan
+  ----------------------------------------
+  Saved: revisions\c5_no_add\results_N200_tr160_v0_te40\wavelet_kan\confusion_matrix.png
+  Saved: revisions\c5_no_add\results_N200_tr160_v0_te40\wavelet_kan\loss_curve.png
+  Saved: revisions\c5_no_add\results_N200_tr160_v0_te40\wavelet_kan\eval_metrics.json (69,507 bytes)
+
+  Saved: revisions\c5_no_add\results_N200_tr160_v0_te40\model_evaluation.xlsx

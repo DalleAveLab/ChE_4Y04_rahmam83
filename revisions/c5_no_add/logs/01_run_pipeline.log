@@ -1,0 +1,505 @@
+
+======================================================================
+CURRENT CONFIGURATION
+======================================================================
+
+Data Paths:
+  Raw source:  data\raw\TEP_Mode1.h5
+  Output dir:  data\processed_noadd_N200_tr160_v0_te40  (auto-derived from splits)
+  Results dir: revisions\c5_no_add\results_N200_tr160_v0_te40  (auto-derived from splits)
+
+Random seed: 42
+
+Feature Engineering:
+  Drop analyzers: True
+  Analyzer features to drop: 52
+    - Time
+    - Component A to Reactor
+    - Component B to Reactor
+    ... and 49 more
+  Drop zero-variance: True
+  Variance threshold: 0.0
+
+Save Options:
+  Save DataFrames: True
+  Save CSV sample: True
+  CSV sample rows: 10000
+
+Data Splits:
+  Total runs per IDV: 200
+  Train: 160
+  Val: 0
+  Test: 40
+
+Windowing:
+  Window size: 5
+  Stride: 1
+  Save metadata: True
+======================================================================
+
+
+================================================================================
+                    TEP DATA PROCESSING PIPELINE
+================================================================================
+
+Step 1/4: Data Processing
+----------------------------------------
+Extracting and splitting data...
+
+======================================================================
+EXTRACTING AND SPLITTING TEP DATA
+======================================================================
+Source: data\raw\TEP_Mode1.h5
+Random seed: 42
+Split: 160 train / 0 val / 40 test
+======================================================================
+
+Loading labels...
+✓ Combined 54 processdata + 32 additional_meas labels
+  Total features: 86
+✓ Saved labels to output files
+
+Processing IDVs:   0%|          | 0/28 [00:00<?, ?it/s]Processing IDVs:   4%|▎         | 1/28 [00:00<00:11,  2.45it/s]Processing IDVs:   7%|▋         | 2/28 [00:00<00:10,  2.38it/s]Processing IDVs:  11%|█         | 3/28 [00:01<00:10,  2.35it/s]Processing IDVs:  14%|█▍        | 4/28 [00:01<00:10,  2.35it/s]Processing IDVs:  18%|█▊        | 5/28 [00:02<00:09,  2.33it/s]Processing IDVs:  25%|██▌       | 7/28 [00:02<00:06,  3.16it/s]Processing IDVs:  29%|██▊       | 8/28 [00:02<00:07,  2.84it/s]Processing IDVs:  32%|███▏      | 9/28 [00:03<00:07,  2.65it/s]Processing IDVs:  36%|███▌      | 10/28 [00:03<00:07,  2.40it/s]Processing IDVs:  39%|███▉      | 11/28 [00:04<00:08,  2.06it/s]Processing IDVs:  43%|████▎     | 12/28 [00:05<00:07,  2.01it/s]Processing IDVs:  46%|████▋     | 13/28 [00:05<00:07,  2.04it/s]Processing IDVs:  50%|█████     | 14/28 [00:06<00:06,  2.08it/s]Processing IDVs:  54%|█████▎    | 15/28 [00:06<00:06,  2.12it/s]Processing IDVs:  57%|█████▋    | 16/28 [00:07<00:05,  2.10it/s]Processing IDVs:  61%|██████    | 17/28 [00:07<00:05,  1.97it/s]Processing IDVs:  64%|██████▍   | 18/28 [00:08<00:05,  1.95it/s]Processing IDVs:  68%|██████▊   | 19/28 [00:08<00:04,  1.95it/s]Processing IDVs:  71%|███████▏  | 20/28 [00:09<00:04,  1.90it/s]Processing IDVs:  75%|███████▌  | 21/28 [00:09<00:03,  1.90it/s]Processing IDVs:  79%|███████▊  | 22/28 [00:10<00:03,  1.87it/s]Processing IDVs:  82%|████████▏ | 23/28 [00:11<00:03,  1.57it/s]Processing IDVs:  86%|████████▌ | 24/28 [00:11<00:02,  1.50it/s]Processing IDVs:  89%|████████▉ | 25/28 [00:13<00:03,  1.01s/it]Processing IDVs:  93%|█████████▎| 26/28 [00:15<00:02,  1.37s/it]Processing IDVs:  96%|█████████▋| 27/28 [00:16<00:01,  1.25s/it]Processing IDVs: 100%|██████████| 28/28 [00:17<00:00,  1.05s/it]Processing IDVs: 100%|██████████| 28/28 [00:17<00:00,  1.61it/s]
+
+======================================================================
+✓ DATA EXTRACTION AND SPLITTING COMPLETE!
+======================================================================
+Output files created:
+  - data\processed_noadd_N200_tr160_v0_te40\train_160runs.h5
+  - data\processed_noadd_N200_tr160_v0_te40\test_40runs.h5
+======================================================================
+
+Loading and labeling data...
+
+======================================================================
+LOADING AND LABELING: TRAIN
+======================================================================
+File: data\processed_noadd_N200_tr160_v0_te40\train_160runs.h5
+
+✓ Loaded 86 feature labels (3 duplicates renamed)
+✓ Found 4320 total runs to process
+
+Processing runs:   0%|          | 0/4320 [00:00<?, ?it/s]Processing runs:   1%|          | 49/4320 [00:00<00:09, 446.10it/s]Processing runs:   3%|▎         | 123/4320 [00:00<00:06, 609.91it/s]Processing runs:   4%|▍         | 191/4320 [00:00<00:06, 640.06it/s]Processing runs:   6%|▋         | 276/4320 [00:00<00:05, 708.35it/s]Processing runs:   9%|▊         | 373/4320 [00:00<00:05, 768.02it/s]Processing runs:  10%|█         | 450/4320 [00:00<00:05, 748.56it/s]Processing runs:  12%|█▏        | 536/4320 [00:00<00:04, 782.39it/s]Processing runs:  14%|█▍        | 615/4320 [00:00<00:05, 724.81it/s]Processing runs:  16%|█▌        | 689/4320 [00:00<00:05, 720.53it/s]Processing runs:  18%|█▊        | 771/4320 [00:01<00:04, 741.11it/s]Processing runs:  20%|█▉        | 846/4320 [00:01<00:05, 679.53it/s]Processing runs:  21%|██        | 916/4320 [00:01<00:05, 655.34it/s]Processing runs:  23%|██▎       | 998/4320 [00:01<00:04, 698.89it/s]Processing runs:  25%|██▍       | 1075/4320 [00:01<00:04, 716.97it/s]Processing runs:  27%|██▋       | 1148/4320 [00:01<00:04, 671.47it/s]Processing runs:  28%|██▊       | 1217/4320 [00:01<00:04, 659.30it/s]Processing runs:  30%|███       | 1296/4320 [00:01<00:04, 692.78it/s]Processing runs:  32%|███▏      | 1374/4320 [00:01<00:04, 714.34it/s]Processing runs:  34%|███▍      | 1464/4320 [00:02<00:03, 765.14it/s]Processing runs:  36%|███▌      | 1542/4320 [00:02<00:04, 692.43it/s]Processing runs:  37%|███▋      | 1613/4320 [00:02<00:04, 657.23it/s]Processing runs:  39%|███▉      | 1685/4320 [00:02<00:03, 673.56it/s]Processing runs:  41%|████      | 1754/4320 [00:02<00:03, 659.14it/s]Processing runs:  42%|████▏     | 1821/4320 [00:02<00:03, 647.60it/s]Processing runs:  44%|████▍     | 1893/4320 [00:02<00:03, 666.02it/s]Processing runs:  45%|████▌     | 1961/4320 [00:02<00:03, 661.92it/s]Processing runs:  47%|████▋     | 2028/4320 [00:02<00:03, 629.48it/s]Processing runs:  48%|████▊     | 2092/4320 [00:03<00:03, 614.44it/s]Processing runs:  50%|████▉     | 2154/4320 [00:03<00:03, 580.95it/s]Processing runs:  51%|█████     | 2213/4320 [00:03<00:03, 582.26it/s]Processing runs:  53%|█████▎    | 2275/4320 [00:03<00:03, 582.09it/s]Processing runs:  54%|█████▍    | 2334/4320 [00:03<00:03, 560.84it/s]Processing runs:  55%|█████▌    | 2391/4320 [00:03<00:03, 562.96it/s]Processing runs:  57%|█████▋    | 2452/4320 [00:03<00:03, 563.64it/s]Processing runs:  58%|█████▊    | 2509/4320 [00:03<00:03, 547.51it/s]Processing runs:  59%|█████▉    | 2565/4320 [00:03<00:03, 550.61it/s]Processing runs:  61%|██████    | 2621/4320 [00:04<00:03, 527.44it/s]Processing runs:  62%|██████▏   | 2674/4320 [00:04<00:03, 526.59it/s]Processing runs:  63%|██████▎   | 2743/4320 [00:04<00:02, 573.23it/s]Processing runs:  65%|██████▌   | 2822/4320 [00:04<00:02, 634.77it/s]Processing runs:  67%|██████▋   | 2890/4320 [00:04<00:02, 647.40it/s]Processing runs:  68%|██████▊   | 2956/4320 [00:04<00:02, 632.68it/s]Processing runs:  70%|███████   | 3038/4320 [00:04<00:01, 685.53it/s]Processing runs:  72%|███████▏  | 3107/4320 [00:04<00:01, 662.78it/s]Processing runs:  74%|███████▎  | 3176/4320 [00:04<00:01, 668.95it/s]Processing runs:  75%|███████▌  | 3244/4320 [00:04<00:01, 670.24it/s]Processing runs:  77%|███████▋  | 3319/4320 [00:05<00:01, 693.06it/s]Processing runs:  79%|███████▊  | 3399/4320 [00:05<00:01, 724.43it/s]Processing runs:  80%|████████  | 3472/4320 [00:05<00:01, 687.04it/s]Processing runs:  82%|████████▏ | 3544/4320 [00:05<00:01, 693.33it/s]Processing runs:  84%|████████▎ | 3614/4320 [00:05<00:01, 668.85it/s]Processing runs:  85%|████████▌ | 3682/4320 [00:05<00:01, 551.44it/s]Processing runs:  87%|████████▋ | 3748/4320 [00:05<00:00, 577.69it/s]Processing runs:  88%|████████▊ | 3815/4320 [00:05<00:00, 599.98it/s]Processing runs:  90%|████████▉ | 3884/4320 [00:05<00:00, 621.62it/s]Processing runs:  92%|█████████▏| 3954/4320 [00:06<00:00, 642.22it/s]Processing runs:  93%|█████████▎| 4036/4320 [00:06<00:00, 691.35it/s]Processing runs:  95%|█████████▌| 4107/4320 [00:06<00:00, 687.99it/s]Processing runs:  97%|█████████▋| 4183/4320 [00:06<00:00, 708.70it/s]Processing runs:  99%|█████████▉| 4269/4320 [00:06<00:00, 739.11it/s]Processing runs: 100%|██████████| 4320/4320 [00:06<00:00, 657.87it/s]
+
+✓ Concatenating 4320 DataFrames...
+✓ Final DataFrame shape: (8644320, 88)
+  - Rows: 8,644,320
+  - Columns: 88
+✓ Memory usage: 6200.78 MB
+
+======================================================================
+LOADING AND LABELING: TEST
+======================================================================
+File: data\processed_noadd_N200_tr160_v0_te40\test_40runs.h5
+
+✓ Loaded 86 feature labels (3 duplicates renamed)
+✓ Found 1080 total runs to process
+
+Processing runs:   0%|          | 0/1080 [00:00<?, ?it/s]Processing runs:   9%|▉         | 102/1080 [00:00<00:00, 1017.15it/s]Processing runs:  19%|█▉        | 205/1080 [00:00<00:00, 1021.60it/s]Processing runs:  29%|██▉       | 312/1080 [00:00<00:00, 1025.42it/s]Processing runs:  39%|███▊      | 417/1080 [00:00<00:00, 1031.12it/s]Processing runs:  49%|████▊     | 524/1080 [00:00<00:00, 1042.63it/s]Processing runs:  59%|█████▉    | 641/1080 [00:00<00:00, 1050.18it/s]Processing runs:  70%|██████▉   | 754/1080 [00:00<00:00, 1045.70it/s]Processing runs:  80%|███████▉  | 860/1080 [00:00<00:00, 1042.47it/s]Processing runs:  89%|████████▉ | 965/1080 [00:00<00:00, 1017.02it/s]Processing runs:  99%|█████████▉| 1067/1080 [00:01<00:00, 929.04it/s]Processing runs: 100%|██████████| 1080/1080 [00:01<00:00, 992.98it/s]
+C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\.venv\Lib\site-packages\sklearn\utils\validation.py:2684: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\.venv\Lib\site-packages\sklearn\utils\validation.py:2684: UserWarning: X has feature names, but StandardScaler was fitted without feature names
+  warnings.warn(
+
+✓ Concatenating 1080 DataFrames...
+✓ Final DataFrame shape: (2161080, 88)
+  - Rows: 2,161,080
+  - Columns: 88
+✓ Memory usage: 1550.14 MB
+  Train: (8644320, 88)
+  Test:  (2161080, 88)
+
+Step 2/4: Feature Engineering
+----------------------------------------
+
+======================================================================
+APPLYING FEATURE ENGINEERING
+======================================================================
+
+
+======================================================================
+FITTING FEATURE ENGINEER ON TRAINING DATA
+======================================================================
+Original features: 86
+Drop analyzers: True
+Drop zero-variance: True
+Variance threshold: 0.0
+======================================================================
+
+======================================================================
+ZERO-VARIANCE FEATURES IDENTIFIED
+======================================================================
+Found 3 zero-variance features:
+  1. Recycle (variance: 0.000000)
+  2. Steam (variance: 0.000000)
+  3. Agitator (variance: 0.000000)
+======================================================================
+
+Using explicit feature list from config (52 features specified)
+
+======================================================================
+ANALYZER FEATURES TO DROP
+======================================================================
+Will drop 52 features:
+  1. Time
+  2. Component A to Reactor
+  3. Component B to Reactor
+  4. Component C to Reactor
+  5. Component D to Reactor
+  6. Component E to Reactor
+  7. Component F to Reactor
+  8. Component A in Purge
+  9. Component B in Purge
+  10. Component C in Purge
+  11. Component D in Purge
+  12. Component E in Purge
+  13. Component F in Purge
+  14. Component G in Purge
+  15. Component H in Purge
+  16. Component D in Product
+  17. Component E in Product
+  18. Component F in Product
+  19. Component G in Product
+  20. Component H in Product
+  21. A in stream 1
+  22. B in stream 1
+  23. C in stream 1
+  24. D in stream 1
+  25. E in stream 1
+  26. F in stream 1
+  27. A in stream 2
+  28. B in stream 2
+  29. C in stream 2
+  30. D in stream 2
+  31. E in stream 2
+  32. F in stream 2
+  33. A in stream 3
+  34. B in stream 3
+  35. C in stream 3
+  36. D in stream 3
+  37. E in stream 3
+  38. F in stream 3
+  39. A in stream 4
+  40. B in stream 4
+  41. C in stream 4
+  42. D in stream 4
+  43. E in stream 4
+  44. F in stream 4
+  45. Feed A temp
+  46. Feed D temp
+  47. Feed E temp
+  48. Feed A and C temp
+  49. Reactor cooling inlet temp
+  50. Reactor cooling flow
+  51. Condenser cooling inlet temp
+  52. Condenser cooling flow
+======================================================================
+
+
+======================================================================
+FEATURE ENGINEERING SUMMARY
+======================================================================
+Total features to drop: 55
+  - Zero-variance: 3
+  - Analyzers: 52
+Features remaining: 31
+======================================================================
+
+Transformed: 88 → 33 columns
+Transforming test set...
+Transformed: 88 → 33 columns
+✓ Feature engineer saved to data\processed_noadd_N200_tr160_v0_te40\feature_engineer.pkl
+
+======================================================================
+✓ FEATURE ENGINEERING COMPLETE
+======================================================================
+
+Final feature count: 31
+Features dropped: 55
+======================================================================
+
+  Features: 86 -> 31 (55 dropped)
+
+Step 3/4: Scaling (Z-score)
+----------------------------------------
+
+======================================================================
+SCALING DATAFRAMES
+======================================================================
+
+Step 1: Fitting scaler on training data...
+======================================================================
+FITTING SCALER ON TRAINING DATA (DataFrame)
+======================================================================
+NOTE: Time, Run_ID, and Target columns will NOT be scaled
+
+Feature columns to scale: 31
+  Excluded: Time, Run_ID, Target
+
+Training data shape: (8644320, 31)
+Memory usage: 2044.48 MB
+
+Fitting StandardScaler on 31 features...
+✓ Scaler fitted successfully
+  - Mean shape: (31,)
+  - Std shape: (31,)
+  - Sample means (first 5): [2.80778807e-01 3.65537317e+03 4.44405071e+03 9.22519341e+00
+ 3.21419215e+01]
+  - Sample stds (first 5): [ 0.08726627 20.98597642 28.69143464  0.105916    0.32623762]
+
+Step 2: Transforming datasets...
+  Transforming training data...
+  Transforming test data...
+
+Step 3: Verifying scaling...
+
+Verifying scaling for: Training Set
+
+  Scaled features (31 columns):
+    Mean (average across features): 0.000000
+    Std (average across features): 1.000000
+    Expected: mean ≈ 0, std ≈ 1
+    ✓ Scaling appears correct
+
+
+Verifying scaling for: Test Set
+
+  Scaled features (31 columns):
+    Mean (average across features): 0.001045
+    Std (average across features): 0.995380
+    Expected: mean ≈ 0, std ≈ 1
+    ✓ Scaling appears correct
+
+✓ Scaler saved to data\processed_noadd_N200_tr160_v0_te40\scaler.pkl
+======================================================================
+✓ SCALING COMPLETE
+======================================================================
+
+  Scaled 31 features (Time, Run_ID, Target preserved)
+
+Step 4/4: Verification
+----------------------------------------
+
+======================================================================
+TRAIN (FINAL) SET VERIFICATION
+======================================================================
+
+Shape: (8644320, 33)
+Columns: ['A Feed', 'D Feed', 'E Feed'] ... ['Condenser Coolant', 'Run_ID'] + [Run_ID, Target]
+
+Target Distribution:
+Target
+0     2592000
+1      224160
+2      224160
+3      224160
+4      224160
+5      224160
+7      224160
+8      224160
+9      224160
+10     224160
+11     224160
+12     224160
+13     224160
+14     224160
+15     224160
+16     224160
+17     224160
+18     224160
+19     224160
+20     224160
+21     224160
+22     224160
+23     224160
+24     224160
+25     224160
+26     224160
+27     224160
+28     224160
+Name: count, dtype: int64
+
+Target Percentages:
+Target
+0     29.99
+1      2.59
+2      2.59
+3      2.59
+4      2.59
+5      2.59
+7      2.59
+8      2.59
+9      2.59
+10     2.59
+11     2.59
+12     2.59
+13     2.59
+14     2.59
+15     2.59
+16     2.59
+17     2.59
+18     2.59
+19     2.59
+20     2.59
+21     2.59
+22     2.59
+23     2.59
+24     2.59
+25     2.59
+26     2.59
+27     2.59
+28     2.59
+Name: count, dtype: float64
+
+Unique Runs: 4320
+
+Healthy (Class 0) samples: 2,592,000 (29.99%)
+Faulty (Class 1-28) samples: 6,052,320 (70.01%)
+✓ Healthy/Faulty ratio is correct (~30% healthy)
+
+----------------------------------------------------------------------
+Sample from start (should be healthy - Target = 0):
+----------------------------------------------------------------------
+      Run_ID  Target
+0  IDV1_Run1       0
+1  IDV1_Run1       0
+2  IDV1_Run1       0
+
+----------------------------------------------------------------------
+Sample from end (should be faulty - Target = IDV number):
+----------------------------------------------------------------------
+              Run_ID  Target
+8644317  IDV28_Run99      28
+8644318  IDV28_Run99      28
+8644319  IDV28_Run99      28
+
+----------------------------------------------------------------------
+Transition verification for: IDV1_Run1
+Rows 598-602 (transition at 600):
+----------------------------------------------------------------------
+        Run_ID  Target
+598  IDV1_Run1       0
+599  IDV1_Run1       0
+600  IDV1_Run1       1
+601  IDV1_Run1       1
+602  IDV1_Run1       1
+
+
+======================================================================
+TEST (FINAL) SET VERIFICATION
+======================================================================
+
+Shape: (2161080, 33)
+Columns: ['A Feed', 'D Feed', 'E Feed'] ... ['Condenser Coolant', 'Run_ID'] + [Run_ID, Target]
+
+Target Distribution:
+Target
+0     648000
+1      56040
+2      56040
+3      56040
+4      56040
+5      56040
+7      56040
+8      56040
+9      56040
+10     56040
+11     56040
+12     56040
+13     56040
+14     56040
+15     56040
+16     56040
+17     56040
+18     56040
+19     56040
+20     56040
+21     56040
+22     56040
+23     56040
+24     56040
+25     56040
+26     56040
+27     56040
+28     56040
+Name: count, dtype: int64
+
+Target Percentages:
+Target
+0     29.99
+1      2.59
+2      2.59
+3      2.59
+4      2.59
+5      2.59
+7      2.59
+8      2.59
+9      2.59
+10     2.59
+11     2.59
+12     2.59
+13     2.59
+14     2.59
+15     2.59
+16     2.59
+17     2.59
+18     2.59
+19     2.59
+20     2.59
+21     2.59
+22     2.59
+23     2.59
+24     2.59
+25     2.59
+26     2.59
+27     2.59
+28     2.59
+Name: count, dtype: float64
+
+Unique Runs: 1080
+
+Healthy (Class 0) samples: 648,000 (29.99%)
+Faulty (Class 1-28) samples: 1,513,080 (70.01%)
+✓ Healthy/Faulty ratio is correct (~30% healthy)
+
+----------------------------------------------------------------------
+Sample from start (should be healthy - Target = 0):
+----------------------------------------------------------------------
+       Run_ID  Target
+0  IDV1_Run10       0
+1  IDV1_Run10       0
+2  IDV1_Run10       0
+
+----------------------------------------------------------------------
+Sample from end (should be faulty - Target = IDV number):
+----------------------------------------------------------------------
+              Run_ID  Target
+2161077  IDV28_Run96      28
+2161078  IDV28_Run96      28
+2161079  IDV28_Run96      28
+
+----------------------------------------------------------------------
+Transition verification for: IDV1_Run10
+Rows 598-602 (transition at 600):
+----------------------------------------------------------------------
+         Run_ID  Target
+598  IDV1_Run10       0
+599  IDV1_Run10       0
+600  IDV1_Run10       1
+601  IDV1_Run10       1
+602  IDV1_Run10       1
+
+
+Saving final dataframes...
+  data\processed_noadd_N200_tr160_v0_te40\train_final.pkl
+  data\processed_noadd_N200_tr160_v0_te40\test_final.pkl
+  data\processed_noadd_N200_tr160_v0_te40\train_final_sample.csv (first 10,000 rows)
+
+================================================================================
+Pipeline complete
+  Features: 86 -> 31 (after eng + scaling)
+  Train: 8,644,320 x 33
+  Test:  2,161,080 x 33
+  Output: data\processed_noadd_N200_tr160_v0_te40/
+================================================================================
+

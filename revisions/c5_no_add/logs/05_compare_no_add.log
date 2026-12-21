@@ -1,0 +1,33 @@
+==========================================================================================
+  Comment 5: wavelet_kan, all inputs vs no add(1)-add(8)
+==========================================================================================
+  39 inputs (Exp 2)    C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\results_N200_tr160_v0_te40
+  31 inputs (no add)   C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c5_no_add\results_N200_tr160_v0_te40
+
+  Features: 39 -> 31  (OK: removed ['Condenser cooling flow', 'Condenser cooling inlet temp', 'Feed A and C temp', 'Feed A temp', 'Feed D temp', 'Feed E temp', 'Reactor cooling flow', 'Reactor cooling inlet temp'])
+  Same test windows: yes (2,156,760 windows, 1080 runs)
+
+  Metric                                    39 inputs  31 inputs     Change
+  ---------------------------------------- ---------- ---------- ----------
+  Accuracy                                     0.9291     0.8386    -0.0904
+  Macro F1                                     0.9189     0.8030    -0.1159
+  FAR                                          0.0008     0.0024     0.0015
+  FDR                                          0.8921     0.7894    -0.1026
+  FDetT, all faults (timesteps)               24.7349    36.2110    11.4761
+  FDetT, excl. IDV15 (timesteps)              11.8413    25.8833    14.0420
+  FDiagT, excl. IDV15 (timesteps)             12.7865    31.4854    18.6989
+  FDCP, excl. IDV15 (%)                       96.8269    82.3077   -14.5192
+  Correct diag. windows, excl. IDV15 (%)      99.9484    99.6786    -0.2698
+
+  Add-related faults:
+  Fault   FDR 39  FDR 31       FDetT 39       FDetT 31
+  IDV3     0.999   0.881      1.0 ± 0.0      2.3 ± 0.9
+  IDV4     0.999   0.999      1.0 ± 0.0      1.0 ± 0.2
+  IDV5     0.999   0.091      1.0 ± 0.0      1.4 ± 0.5
+  IDV9     0.995   0.616      7.4 ± 3.8     16.0 ± 8.3
+  IDV10    0.991   0.986     12.1 ± 7.9     15.8 ± 8.6
+  IDV11    0.997   0.996      3.8 ± 1.9      4.9 ± 2.2
+  IDV12    0.997   0.919      3.5 ± 1.8      8.2 ± 3.5
+
+  Saved: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c5_no_add\results_N200_tr160_v0_te40\comparison_wavelet_kan.xlsx
+  Saved: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c5_no_add\results_N200_tr160_v0_te40\comparison_wavelet_kan.json
