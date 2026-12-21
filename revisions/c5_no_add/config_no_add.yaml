@@ -1,0 +1,178 @@
+# Reviewer 2, comment 5: Exp 2 rerun WITHOUT add(1)-add(8).
+#
+# Identical to configs/config.yaml except for three things (marked "CHANGED"):
+#   1. the 8 additional measurements add(1)-add(8) are appended to the drop list,
+#      leaving XMEAS(1-22) + XMV only (31 inputs; XMV 5, 9, 12 are constant in
+#      Mode 1 and are removed by the zero-variance filter, as in Exp 2);
+#   2. processed data goes to data\processed_noadd_N200_tr160_v0_te40;
+#   3. results go to revisions\c5_no_add\results_N200_tr160_v0_te40.
+# Same seed and splits, so the same runs are selected for train and test as in Exp 2.
+#
+# Run from the repo root:
+#   python scripts/run_pipeline.py   --config revisions/c5_no_add/config_no_add.yaml
+#   python scripts/create_windows.py --config revisions/c5_no_add/config_no_add.yaml
+#   python scripts/train_best.py --model wavelet_kan --config revisions/c5_no_add/config_no_add.yaml --params-dir revisions/params
+#   python scripts/evaluate.py   --model wavelet_kan --config revisions/c5_no_add/config_no_add.yaml
+#   python revisions/c5_no_add/compare_no_add.py
+
+# Data Paths
+data:
+  raw_source: 'data\raw\TEP_Mode1.h5'
+  processed_base_dir: 'data\processed_noadd'   # CHANGED (Exp 2: 'data\processed')
+
+# Random Seed
+random_seed: 42
+
+# Feature Engineering Settings
+feature_engineering:
+  drop_analyzers: true
+  drop_zero_variance: true
+  variance_threshold: 0.0
+
+  analyzer_features:
+    ['Time',
+     'Component A to Reactor',
+     'Component B to Reactor',
+     'Component C to Reactor',
+     'Component D to Reactor',
+     'Component E to Reactor',
+     'Component F to Reactor',
+
+     'Component A in Purge',
+     'Component B in Purge',
+     'Component C in Purge',
+     'Component D in Purge',
+     'Component E in Purge',
+     'Component F in Purge',
+     'Component G in Purge',
+     'Component H in Purge',
+
+     'Component D in Product',
+     'Component E in Product',
+     'Component F in Product',
+     'Component G in Product',
+     'Component H in Product',
+
+     'A in stream 1',
+     'B in stream 1',
+     'C in stream 1',
+     'D in stream 1',
+     'E in stream 1',
+     'F in stream 1',
+
+     'A in stream 2',
+     'B in stream 2',
+     'C in stream 2',
+     'D in stream 2',
+     'E in stream 2',
+     'F in stream 2',
+
+     'A in stream 3',
+     'B in stream 3',
+     'C in stream 3',
+     'D in stream 3',
+     'E in stream 3',
+     'F in stream 3',
+
+     'A in stream 4',
+     'B in stream 4',
+     'C in stream 4',
+     'D in stream 4',
+     'E in stream 4',
+     'F in stream 4',
+
+     # CHANGED: additional measurements add(1)-add(8) (not in the standard XMEAS/XMV set)
+     'Feed A temp',
+     'Feed D temp',
+     'Feed E temp',
+     'Feed A and C temp',
+     'Reactor cooling inlet temp',
+     'Reactor cooling flow',
+     'Condenser cooling inlet temp',
+     'Condenser cooling flow']
+
+# Data Saving Options
+save_options:
+  save_dataframes: true
+  save_csv_sample: true
+  csv_sample_rows: 10000
+
+# Split Configuration (same as Exp 2)
+splits:
+  total_runs: 200
+  train_runs: 160
+  val_runs: 0
+  test_runs: 40
+
+# Scaling Options
+scaling:
+  method: 'standard'
+  keep_unscaled: ['Time']
+
+# Windowing Settings
+windowing:
+  window_size: 5
+  stride: 1
+  save_metadata: true
+
+# Model paths
+models:
+  results_base_dir: 'revisions\c5_no_add\results'   # CHANGED (Exp 2: 'results')
+
+# Training settings (same as Exp 2)
+training:
+  batch_size: 2048
+  max_epochs: 100
+  early_stopping_patience: 10
+  num_workers: 4
+
+# Tuning settings (not used here: hyperparameters come from revisions/params)
+tuning:
+  n_trials: 50
+  optimize_metric: 'val_accuracy'
+  direction: 'maximize'
+
+  search_space:
+    hidden_layers:
+      min: 1
+      max: 3
+    hidden_dim:
+      min: 64
+      max: 128
+    learning_rate:
+      min: 1.0e-4
+      max: 1.0e-1
+      log: true
+    wavelet_type:
+      choices: ['mexican_hat', 'morlet', 'dog', 'meyer', 'shannon']
+    gridsize:
+      min: 4
+      max: 12
+    smooth_initialization:
+      choices: [true, false]
+    num_grids:
+      min: 4
+      max: 12
+    grid_min:
+      min: -3.0
+      max: -1.0
+    grid_max:
+      min: 1.0
+      max: 3.0
+    grid_size:
+      min: 4
+      max: 12
+    spline_order:
+      choices: [2, 3, 4]
+    dropout_prob:
+      min: 0.0
+      max: 0.5
+    weight_decay:
+      min: 1.0e-5
+      max: 1.0e-1
+      log: true
+    num_filters:
+      min: 16
+      max: 64
+    kernel_size:
+      choices: [2, 3, 4, 5]

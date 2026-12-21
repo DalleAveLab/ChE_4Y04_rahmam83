@@ -1,0 +1,9 @@
+{
+  "hidden_layers": 1,
+  "hidden_dim": 67,
+  "lr": 0.0010773178131221427,
+  "num_filters": 30,
+  "kernel_size": 3,
+  "dropout_prob": 0.032387662654707786,
+  "weight_decay": 0.00011080523640987772
+}
