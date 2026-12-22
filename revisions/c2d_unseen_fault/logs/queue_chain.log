@@ -1,0 +1,5 @@
+Mon Dec 21 22:01:30 EST 2026 waiting for run_seeds (PID 56332)
+Tue Dec 22 02:12:47 EST 2026 run_seeds exited
+Tue Dec 22 02:12:49 EST 2026 summarize_seeds OK
+Tue Dec 22 03:24:46 EST 2026 run_lofo OK
+Tue Dec 22 03:24:49 EST 2026 analyze_lofo OK, chain complete

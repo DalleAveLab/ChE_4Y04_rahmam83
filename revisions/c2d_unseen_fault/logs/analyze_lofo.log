@@ -1,0 +1,40 @@
+==========================================================================================
+  Comment 2(d): wavelet_kan, IDV1 unseen in training
+  Full model: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\results_N200_tr160_v0_te40
+  LOFO model: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c2d_unseen_fault\results_lofo_IDV1
+==========================================================================================
+
+  IDV1 windows after onset         full model  LOFO (unseen)
+  Post-onset windows                              56040          56040
+  Alarm rate (1 - P(NOC) > 0.90)                 0.9988         0.9986
+  Called normal (argmax = NOC)                   0.0011         0.0014
+  Confidently normal (P(NOC) > 0.90)             0.0001         0.0001
+  Called IDV1                                    0.9984         0.0000
+  Called another fault                           0.0005         0.9986
+  Confidently another fault (> 0.90)             0.0000         0.8021
+  Mean max probability                           0.9989         0.9332
+  FDetT mean (timesteps)                           1.65           1.98
+  FDetT std (timesteps)                            0.48           0.16
+  Runs detected                                   40/40          40/40
+
+  LOFO model: where the unseen IDV1 windows go
+    IDV26   58.01% of windows, mean confidence 0.945,  83.5% above 0.90
+    IDV8    38.65% of windows, mean confidence 0.938,  81.1% above 0.90
+    IDV23    2.25% of windows, mean confidence 0.672,  12.1% above 0.90
+    IDV19    0.67% of windows, mean confidence 0.678,  18.0% above 0.90
+    NOC      0.14% of windows, mean confidence 0.775,   9.2% above 0.90
+    IDV13    0.13% of windows, mean confidence 0.766,  19.4% above 0.90
+    IDV28    0.10% of windows, mean confidence 0.688,  11.1% above 0.90
+    IDV9     0.02% of windows, mean confidence 0.537,   0.0% above 0.90
+
+  Side effects on the rest of the test set (full -> LOFO):
+    FAR                                 0.0008 -> 0.0011
+    Accuracy, windows other than IDV1   0.9272 -> 0.9262
+    Other 26 faults, |FDR change|       mean 0.0005, max 0.0078
+      IDV16  0.1336 -> 0.1413
+      IDV28  0.2692 -> 0.2658
+      IDV15  0.0031 -> 0.0035
+
+  Saved: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c2d_unseen_fault\results_lofo_IDV1\lofo_analysis_wavelet_kan.png
+  Saved: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c2d_unseen_fault\results_lofo_IDV1\lofo_analysis_wavelet_kan.xlsx
+  Saved: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c2d_unseen_fault\results_lofo_IDV1\lofo_analysis_wavelet_kan.json

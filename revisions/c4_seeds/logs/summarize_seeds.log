@@ -1,0 +1,33 @@
+====================================================================================================
+  Comment 4: wavelet_kan, 5 seeds [1, 2, 3, 4, 42]
+====================================================================================================
+
+  Reproducibility (seed-42 rerun vs published Exp 2 run):
+    identical: same predictions and same probabilities
+
+  Metric                                      seed 1    seed 2    seed 3    seed 4   seed 42 |      mean       std                95% CI
+  Accuracy                                    0.9290    0.9284    0.9289    0.9284    0.9291 |    0.9288    0.0003      [0.9283, 0.9292]
+  Macro F1                                    0.9186    0.9191    0.9186    0.9193    0.9189 |    0.9189    0.0003      [0.9185, 0.9193]
+  FAR                                         0.0008    0.0014    0.0008    0.0013    0.0008 |    0.0010    0.0003      [0.0006, 0.0014]
+  FDR                                         0.8917    0.8935    0.8915    0.8932    0.8921 |    0.8924    0.0009      [0.8913, 0.8935]
+  FDetT, all faults (timesteps)              22.7267   22.3783   25.2768   25.0278   24.7349 |   24.0289    1.3669    [22.3316, 25.7261]
+  FDetT, excl. IDV15 (timesteps)             12.0115   11.8615   12.0240   11.7779   11.8413 |   11.9033    0.1091    [11.7678, 12.0387]
+  FDiagT, excl. IDV15 (timesteps)            12.8606   12.7212   12.7269   12.6327   12.7865 |   12.7456    0.0845    [12.6406, 12.8506]
+  FDCP, excl. IDV15 (%)                      96.5385   96.2500   96.6346   96.5385   96.8269 |   96.5577    0.2085    [96.2989, 96.8165]
+  Correct diag. windows, excl. IDV15 (%)     99.9553   99.9507   99.9536   99.9446   99.9484 |   99.9505    0.0043    [99.9453, 99.9558]
+
+  Other Exp 2 models that fall inside the wavelet_kan seed range:
+    Accuracy                                 (none)
+    Macro F1                                 (none)
+    FAR                                      efficient_kan, fourier_kan, rnn, lstm
+    FDR                                      efficient_kan
+    FDetT, all faults (timesteps)            efficient_kan
+    FDetT, excl. IDV15 (timesteps)           efficient_kan
+    FDiagT, excl. IDV15 (timesteps)          (none)
+    FDCP, excl. IDV15 (%)                    (none)
+    Correct diag. windows, excl. IDV15 (%)   rnn
+
+  Note: with n = 5 seeds the smallest possible two-sided Wilcoxon p is 0.0625, so seed-level paired tests cannot reach p < 0.05.
+
+  Saved: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c4_seeds\results_seeds\seed_summary_wavelet_kan.xlsx
+  Saved: C:\Users\rahmam83\Desktop\ChE_4Y04_rahmam83\revisions\c4_seeds\results_seeds\seed_summary_wavelet_kan.json
