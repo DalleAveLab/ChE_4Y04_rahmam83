@@ -12,6 +12,9 @@ results_*/
 *.xlsx
 *.zip
 
+# Revisions
+revisions/
+
 # Smoke Tests for Det and Diag Times
 tests/smoke_test_*/
 
